@@ -37,8 +37,9 @@ class OmnivoiceCpp < Formula
 
   test do
     assert_path_exists bin/"omnivoice-tts"
-    assert_path_exists bin/"omnivoice-quantize"
-    out = shell_output("#{bin}/omnivoice-tts --help 2>&1")
-    assert_match(/usage:/i, out)
+    # A header-only GGUF (v3, no tensors or metadata) lets a binary run to exit 0 without model weights.
+    (testpath/"empty.gguf").binwrite("GGUF#{[3, 0, 0].pack("L<Q<Q<")}")
+    system bin/"omnivoice-quantize", "empty.gguf", "out.gguf", "Q8_0"
+    assert_path_exists testpath/"out.gguf"
   end
 end
