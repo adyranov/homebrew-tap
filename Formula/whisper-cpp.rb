@@ -21,7 +21,7 @@ class WhisperCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   conflicts_with "whisper-cpp",
                  because: "both install whisper-* binaries (core uses system ggml; tap embeds Metal-patched ggml)"

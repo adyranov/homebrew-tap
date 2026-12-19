@@ -21,7 +21,7 @@ class AcestepCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   BIN_RENAMES = {
     "mp3-codec"    => "ace-mp3-codec",

@@ -15,7 +15,7 @@ brew install adyranov/tap/llama-cpp
 
 | Aspect            | Details                                                                          |
 | ----------------- | -------------------------------------------------------------------------------- |
-| **macOS**         | macOS 15 Sequoia (arm64 and x86_64).                                             |
+| **macOS**         | macOS 26 Tahoe (arm64 and x86_64).                                               |
 | **Architectures** | arm64 (Apple Silicon) and x86_64 (Intel) — per-formula dual-arch URLs.           |
 | **Homebrew**      | Latest stable recommended. Older versions may work but are untested.             |
 
