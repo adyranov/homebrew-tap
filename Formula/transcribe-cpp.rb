@@ -8,11 +8,11 @@ class TranscribeCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/transcribe-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "234a9b92f884384313808fe85623c5b3bc2191f9274a544233da57f63545b71e"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/transcribe-cpp-v26.12.0-arm64-apple-darwin.tar.gz"
+    sha256 "80786dcf7d69fa7437b2c8a03a36720fbae43cba92b2751aac4f4de582176ea7"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/transcribe-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "02052b43dfec4dcaf05b525c3b990b9f2f7b1aba88e88a416a1b9ea53dc0d8f0"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/transcribe-cpp-v26.12.0-x86_64-apple-darwin.tar.gz"
+    sha256 "b9d55dbae4e4866454ada244cf821159ee3bd37421d6c494040d8ef19474850f"
   end
 
   livecheck do

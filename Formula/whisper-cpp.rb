@@ -8,11 +8,11 @@ class WhisperCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/whisper-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "5ff816d965027cf2e592f729bbfbec81001d383e7dae636e92800f1e6176482f"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/whisper-cpp-v26.12.0-arm64-apple-darwin.tar.gz"
+    sha256 "9ed3e7dbac30c3f7c194b035ddc31dd2b3352504dc4d9c60fa5adb27fd02caf8"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/whisper-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "997ebb73e4322acae45547282ef16db9006976fc9d81eab582d64c212749bbe7"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/whisper-cpp-v26.12.0-x86_64-apple-darwin.tar.gz"
+    sha256 "a2e3e75ee566ded662064a00c03035ccc3a72f7f773e2ae0b5b82728820b5276"
   end
 
   livecheck do
