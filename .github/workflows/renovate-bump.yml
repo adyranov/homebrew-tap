@@ -1,7 +1,9 @@
 name: Renovate Bump
 
+# pull_request, not pull_request_target (restricted by default on public repos): Renovate's
+# branches live in this repository, so the run still receives the secrets below.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - "Formula/**"
@@ -31,12 +33,13 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.base.ref == 'main'
     steps:
-      # The default pull_request_target checkout obtains the base (trusted)
-      # revision.  We use this to extract the driver scripts, NOT the PR's copy.
+      # Check out the base (trusted) revision.  We use this to extract the
+      # driver scripts, NOT the PR's copy.
       - name: Checkout base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
 
       - name: Extract trusted scripts from base
         env:
