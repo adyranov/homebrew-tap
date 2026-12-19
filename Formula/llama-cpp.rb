@@ -22,7 +22,6 @@ class LlamaCpp < Formula
   end
 
   depends_on macos: :sequoia
-  depends_on "openssl@3"
 
   conflicts_with "llama.cpp", because: "both install llama-* binaries with embedded Metal-patched ggml"
 
@@ -30,6 +29,7 @@ class LlamaCpp < Formula
     <<~EOS
       Embeds Metal-patched ggml (not the Homebrew ggml formula).
       Conflicts with official llama.cpp.
+      Built without OpenSSL: download models with `hf download` and pass -m.
     EOS
   end
 

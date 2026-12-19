@@ -22,7 +22,6 @@ class WhisperCpp < Formula
   end
 
   depends_on macos: :sequoia
-  depends_on "sdl2-compat"
 
   conflicts_with "whisper-cpp",
                  because: "both install whisper-* binaries (core uses system ggml; tap embeds Metal-patched ggml)"
@@ -30,8 +29,7 @@ class WhisperCpp < Formula
   def caveats
     <<~EOS
       Bundles parakeet-cli and parakeet-quantize since v26.6.1. Conflicts with Homebrew core whisper-cpp.
-      whisper-stream, whisper-command, and whisper-talk-llama require SDL2 (declared as depends_on).
-      whisper-cli file transcription does not use SDL2 at runtime.
+      Built without SDL2, so whisper-stream, whisper-command, whisper-talk-llama and whisper-lsp are not included.
     EOS
   end
 
