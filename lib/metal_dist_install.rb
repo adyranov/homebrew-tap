@@ -5,8 +5,9 @@
 # this tap (llama-cpp, whisper-cpp, stable-diffusion-cpp, acestep-cpp,
 # crispasr, omnivoice-cpp, transcribe-cpp).
 # Artifacts may omit lib/ or include/, so install only the layout present.
-# brew style has already loaded the installed tap's copy of this file, so every definition reads as a duplicate.
-# rubocop:disable Lint/DuplicateMethods, Lint/ConstantReassignment
+# Where this tap is installed, brew style has already loaded its copy of this file, so every definition reads
+# as a duplicate; where it is not, these disables are redundant.
+# rubocop:disable Lint/DuplicateMethods, Lint/ConstantReassignment, Lint/RedundantCopDisableDirective
 module MetalDistInstall
   BIN_RENAMES = {}.freeze
 
@@ -114,4 +115,4 @@ module MetalDistInstall
     raise "Mach-O operation failed for #{path}: #{e.message}"
   end
 end
-# rubocop:enable Lint/DuplicateMethods, Lint/ConstantReassignment
+# rubocop:enable Lint/DuplicateMethods, Lint/ConstantReassignment, Lint/RedundantCopDisableDirective
