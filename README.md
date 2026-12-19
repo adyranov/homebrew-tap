@@ -145,6 +145,12 @@ Run local validation checks. Requires `mise` (see `mise.toml`) or direct
 Homebrew commands.
 
 ```sh
+# Install tools and Git hooks (prek) once
+mise run setup
+
+# All repository hooks
+mise run pre-commit
+
 # Syntax check on all Ruby files
 mise run syntax
 
