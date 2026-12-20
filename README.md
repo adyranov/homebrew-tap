@@ -27,7 +27,7 @@ architecture.
 | Formula | Upstream | Description |
 | ------- | -------- | ----------- |
 | `llama-cpp` | [llama.cpp](https://github.com/ggml-org/llama.cpp) | LLM inference, Metal-accelerated. Conflicts with Homebrew core `llama.cpp` (both ship `llama-*` binaries with embedded Metal-patched ggml). |
-| `whisper-cpp` | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Speech-to-text, Metal-accelerated. Bundles `parakeet-cli`/`parakeet-quantize`. Conflicts with Homebrew core `whisper-cpp`. Built without SDL2, so the microphone tools are not included. |
+| `whisper-cpp` | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Speech-to-text, Metal-accelerated. Bundles `parakeet-cli`/`parakeet-quantize`. Conflicts with Homebrew core `whisper.cpp`. Built without SDL2, so the microphone tools are not included. |
 | `stable-diffusion-cpp` | [stable-diffusion.cpp](https://github.com/ggml-org/stable-diffusion.cpp) | Image generation, Metal-accelerated. |
 | `acestep-cpp` | [acestep.cpp](https://github.com/ServeurpersoCom/acestep.cpp) | ACE-Step 1.5 music generation, Metal-accelerated. Utility binaries installed with `ace-` prefixes (e.g. `ace-quantize`). |
 | `crispasr` | [CrispASR](https://github.com/CrispStrobe/CrispASR) | Multilingual ASR (fork of whisper.cpp), Metal-accelerated. |
@@ -85,9 +85,9 @@ brew untap adyranov/tap   # optional — removes the tap entirely
 **`llama.cpp` conflict:** Homebrew core `llama.cpp` and `adyranov/tap/llama-cpp`
 both install `llama-*` binaries. Uninstall one before installing the other.
 
-**`whisper-cpp` conflict:** Homebrew core `whisper-cpp` and `adyranov/tap/whisper-cpp`
-share the same formula name from different taps. Only one may be installed at a
-time.
+**`whisper.cpp` conflict:** Homebrew core `whisper.cpp` (formerly `whisper-cpp`) and
+`adyranov/tap/whisper-cpp` both install `whisper-*` binaries. Only one may be installed
+at a time.
 
 ### Linkage errors
 

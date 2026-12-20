@@ -39,8 +39,8 @@ class TestCiFormulae < Minitest::Test
             echo "llama-cpp"
             exit 1
             ;;
-          *" whisper-cpp "*)
-            echo "Error: whisper-cpp was installed from the adyranov/tap tap"
+          *" whisper.cpp "*)
+            echo "Error: whisper.cpp was installed from the adyranov/tap tap"
             echo "but you are trying to install it from the homebrew/core tap."
             echo "Formulae with the same name from different taps cannot be installed at the same time."
             exit 1

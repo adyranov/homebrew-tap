@@ -23,12 +23,12 @@ class WhisperCpp < Formula
 
   depends_on macos: :tahoe
 
-  conflicts_with "whisper-cpp",
+  conflicts_with "whisper.cpp",
                  because: "both install whisper-* binaries (core uses system ggml; tap embeds Metal-patched ggml)"
 
   def caveats
     <<~EOS
-      Bundles parakeet-cli and parakeet-quantize since v26.6.1. Conflicts with Homebrew core whisper-cpp.
+      Bundles parakeet-cli and parakeet-quantize since v26.6.1. Conflicts with Homebrew core whisper.cpp.
       Built without SDL2, so whisper-stream, whisper-command, whisper-talk-llama and whisper-lsp are not included.
     EOS
   end
