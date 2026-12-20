@@ -8,11 +8,11 @@ class Crispasr < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/crispasr-v26.12.0-arm64-apple-darwin.tar.gz"
-    sha256 "54ef679db28a5a97377dd9d3d7f71e9c8da4bcbae2af2b54a357dcf481e3d5a9"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/crispasr-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "6bdcdb171de61b33966a2749c7d7dfeee49f4a0c7985a7542b5d6bf4908cb349"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/crispasr-v26.12.0-x86_64-apple-darwin.tar.gz"
-    sha256 "360fbd2a8013d6b4f108a46851c8556122c3fea785179696306eb248a36f7bfc"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/crispasr-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "bf924c8b5eac5181c7d436ce9a8fd7382311f658f408751a6cc954e559247a71"
   end
 
   livecheck do

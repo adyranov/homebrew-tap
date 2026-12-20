@@ -8,11 +8,11 @@ class OmnivoiceCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/omnivoice-cpp-v26.12.0-arm64-apple-darwin.tar.gz"
-    sha256 "ad1312a792367438ece5438fce613bba69c02df74b45f44517d511523a3898c6"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/omnivoice-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "8850c7fac575e7298690d0b05ffcf780a7957d43a3d22846f97650b073054713"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/omnivoice-cpp-v26.12.0-x86_64-apple-darwin.tar.gz"
-    sha256 "acea7a11eccb6ee26e8a7c3d46fcb233ac8141caff2efb8c49e167df991159d0"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/omnivoice-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "bf4f42aca6571ea0aee2b9ac044c4bb386234cee0cf48474b4b7dab515ff37c6"
   end
 
   livecheck do
