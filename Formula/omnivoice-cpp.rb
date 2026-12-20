@@ -8,11 +8,11 @@ class OmnivoiceCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/omnivoice-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "78cf0b57fd99b286eab6f1cd7b372a0483a6b925515681d66f09b40c1aa5a3a0"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/omnivoice-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "8850c7fac575e7298690d0b05ffcf780a7957d43a3d22846f97650b073054713"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/omnivoice-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "0df8e12587d61c27c78e0bd0692a2a1ec1d78afb48622ffccd13f64d3e883d9a"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/omnivoice-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "bf4f42aca6571ea0aee2b9ac044c4bb386234cee0cf48474b4b7dab515ff37c6"
   end
 
   livecheck do
@@ -21,7 +21,7 @@ class OmnivoiceCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   BIN_RENAMES = {
     "quantize"   => "omnivoice-quantize",
@@ -37,8 +37,9 @@ class OmnivoiceCpp < Formula
 
   test do
     assert_path_exists bin/"omnivoice-tts"
-    assert_path_exists bin/"omnivoice-quantize"
-    out = shell_output("#{bin}/omnivoice-tts --help 2>&1")
-    assert_match(/usage:/i, out)
+    # A header-only GGUF (v3, no tensors or metadata) lets a binary run to exit 0 without model weights.
+    (testpath/"empty.gguf").binwrite("GGUF#{[3, 0, 0].pack("L<Q<Q<")}")
+    system bin/"omnivoice-quantize", "empty.gguf", "out.gguf", "Q8_0"
+    assert_path_exists testpath/"out.gguf"
   end
 end

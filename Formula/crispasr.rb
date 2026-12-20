@@ -8,11 +8,11 @@ class Crispasr < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/crispasr-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "d69b7ee4cef12767817a63ff1668b444ca0f7a3c9da0bd3af5559673e0d317f5"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/crispasr-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "6bdcdb171de61b33966a2749c7d7dfeee49f4a0c7985a7542b5d6bf4908cb349"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/crispasr-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "000e0df9a09a84d255885c3f8f36db65a76eb27626458a433763b7f324b60efc"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/crispasr-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "bf924c8b5eac5181c7d436ce9a8fd7382311f658f408751a6cc954e559247a71"
   end
 
   livecheck do
@@ -21,7 +21,7 @@ class Crispasr < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   def caveats
     <<~EOS

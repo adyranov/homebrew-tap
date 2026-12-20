@@ -8,11 +8,11 @@ class LlamaCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/llama-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "b1ba02cd4c241abe538911052eab3c5f2cf2918f8cfad59267868a384051dab5"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/llama-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "41a18c55e60ae775672e07cfc3d7d732d9308fda3ddff9e75dbfa9c0029b1fac"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/llama-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "449b7f12b0cc46f0fa3266aa4b7b648fdfd7d772b9da9646ef0c2b1a3dd9dc79"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/llama-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "79dc1e92f8a676c7747034882568350c4e1f283c973e82bd920afa1100190600"
   end
 
   livecheck do
@@ -21,8 +21,7 @@ class LlamaCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
-  depends_on "openssl@3"
+  depends_on macos: :tahoe
 
   conflicts_with "llama.cpp", because: "both install llama-* binaries with embedded Metal-patched ggml"
 
@@ -30,6 +29,7 @@ class LlamaCpp < Formula
     <<~EOS
       Embeds Metal-patched ggml (not the Homebrew ggml formula).
       Conflicts with official llama.cpp.
+      Built without OpenSSL: download models with `hf download` and pass -m.
     EOS
   end
 

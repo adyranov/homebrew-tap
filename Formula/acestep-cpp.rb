@@ -8,11 +8,11 @@ class AcestepCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/acestep-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "9a802182e7d0a43f8747f9dcf5ea01054a3e24c266cbb8c15eeca46564fc518c"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/acestep-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "24192ce8754e6f877a44d403ad47a3a8f4e45b885fc1037bdd9d1f6d36415d5a"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/acestep-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "f40fba2a919704e85fc89c26adf4f64beb858e9561f965f33bdc10984d266aa0"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/acestep-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "b272e6a2ce3a5d3df2ee19fa73f7b797a5fcf232cf65daefc0b7b93aefd1ad41"
   end
 
   livecheck do
@@ -21,7 +21,7 @@ class AcestepCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   BIN_RENAMES = {
     "mp3-codec"    => "ace-mp3-codec",
@@ -38,8 +38,9 @@ class AcestepCpp < Formula
 
   test do
     assert_path_exists bin/"ace-lm"
-    assert_path_exists bin/"ace-quantize"
-    out = shell_output("#{bin}/ace-lm --help 2>&1")
-    assert_match(/usage:/i, out)
+    # A header-only GGUF (v3, no tensors or metadata) lets a binary run to exit 0 without model weights.
+    (testpath/"empty.gguf").binwrite("GGUF#{[3, 0, 0].pack("L<Q<Q<")}")
+    system bin/"ace-quantize", "empty.gguf", "out.gguf", "Q8_0"
+    assert_path_exists testpath/"out.gguf"
   end
 end

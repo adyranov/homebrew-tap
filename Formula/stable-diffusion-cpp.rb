@@ -8,11 +8,11 @@ class StableDiffusionCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/stable-diffusion-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "f28f600841956d9b129958fc1a4fbeda0368eb13e96f0906fdaac2a2cfab3c95"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/stable-diffusion-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "6dfdc0c1df8e3697a3bb8b2e216719e0dfb0a281659310da356c369ee6d9cae1"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/stable-diffusion-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "7d559d17329956cfe3f779590908b5ba8c6dca90cb0405e1da617abdded921f7"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/stable-diffusion-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "42b053df9f991d8d2009979e1f4620759a14e2ba64674ae55f2e18be8d1dbe66"
   end
 
   livecheck do
@@ -21,7 +21,7 @@ class StableDiffusionCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   def caveats
     <<~EOS

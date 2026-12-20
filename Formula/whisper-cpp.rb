@@ -8,11 +8,11 @@ class WhisperCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/whisper-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "5ff816d965027cf2e592f729bbfbec81001d383e7dae636e92800f1e6176482f"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/whisper-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "e543ae72982ea7066fe8677f33b122db8c81d909f00a9dba477ae6dc17b8a562"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/whisper-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "997ebb73e4322acae45547282ef16db9006976fc9d81eab582d64c212749bbe7"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/whisper-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "441a9816f70033d9e8192c6a076aedb76e5e2004fa09ff0456b6f61acbc4ac82"
   end
 
   livecheck do
@@ -21,17 +21,15 @@ class WhisperCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
-  depends_on "sdl2-compat"
+  depends_on macos: :tahoe
 
-  conflicts_with "whisper-cpp",
+  conflicts_with "whisper.cpp",
                  because: "both install whisper-* binaries (core uses system ggml; tap embeds Metal-patched ggml)"
 
   def caveats
     <<~EOS
-      Bundles parakeet-cli and parakeet-quantize since v26.6.1. Conflicts with Homebrew core whisper-cpp.
-      whisper-stream, whisper-command, and whisper-talk-llama require SDL2 (declared as depends_on).
-      whisper-cli file transcription does not use SDL2 at runtime.
+      Bundles parakeet-cli and parakeet-quantize since v26.6.1. Conflicts with Homebrew core whisper.cpp.
+      Built without SDL2, so whisper-stream, whisper-command, whisper-talk-llama and whisper-lsp are not included.
     EOS
   end
 
