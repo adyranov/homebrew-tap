@@ -148,20 +148,21 @@ conflicts() {
     exit 1
   }
 
-  # whisper-cpp core vs tap
-  if brew install --formula whisper-cpp >"$log" 2>&1; then
+  # whisper.cpp vs tap whisper-cpp; core's old name for whisper.cpp is whisper-cpp, so brew
+  # may refuse it as the same formula from a different tap rather than as a conflict
+  if brew install --formula whisper.cpp >"$log" 2>&1; then
     cat "$log"
-    echo "ERROR: expected conflict: whisper-cpp succeeded unexpectedly" >&2
+    echo "ERROR: expected conflict: whisper.cpp succeeded unexpectedly" >&2
     exit 1
   fi
-  grep -Fq 'whisper-cpp' "$log" || {
+  grep -Fq 'whisper.cpp' "$log" || {
     cat "$log"
-    echo "ERROR: missing expected diagnostic in whisper-cpp failure: whisper-cpp" >&2
+    echo "ERROR: missing expected diagnostic in whisper.cpp failure: whisper.cpp" >&2
     exit 1
   }
-  grep -Fq 'different taps' "$log" || {
+  grep -Eq 'different taps|whisper-cpp' "$log" || {
     cat "$log"
-    echo "ERROR: missing expected diagnostic in whisper-cpp failure: different taps" >&2
+    echo "ERROR: missing expected diagnostic in whisper.cpp failure: different taps or whisper-cpp" >&2
     exit 1
   }
 

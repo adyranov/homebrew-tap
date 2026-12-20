@@ -21,15 +21,15 @@ class WhisperCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
   depends_on "sdl2-compat"
 
-  conflicts_with "whisper-cpp",
+  conflicts_with "whisper.cpp",
                  because: "both install whisper-* binaries (core uses system ggml; tap embeds Metal-patched ggml)"
 
   def caveats
     <<~EOS
-      Bundles parakeet-cli and parakeet-quantize since v26.6.1. Conflicts with Homebrew core whisper-cpp.
+      Bundles parakeet-cli and parakeet-quantize since v26.6.1. Conflicts with Homebrew core whisper.cpp.
       whisper-stream, whisper-command, and whisper-talk-llama require SDL2 (declared as depends_on).
       whisper-cli file transcription does not use SDL2 at runtime.
     EOS

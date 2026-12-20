@@ -21,7 +21,7 @@ class LlamaCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
   depends_on "openssl@3"
 
   conflicts_with "llama.cpp", because: "both install llama-* binaries with embedded Metal-patched ggml"

@@ -21,7 +21,7 @@ class AcestepCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   BIN_RENAMES = {
     "mp3-codec"    => "ace-mp3-codec",
@@ -38,8 +38,9 @@ class AcestepCpp < Formula
 
   test do
     assert_path_exists bin/"ace-lm"
-    assert_path_exists bin/"ace-quantize"
-    out = shell_output("#{bin}/ace-lm --help 2>&1")
-    assert_match(/usage:/i, out)
+    # A header-only GGUF (v3, no tensors or metadata) lets a binary run to exit 0 without model weights.
+    (testpath/"empty.gguf").binwrite("GGUF#{[3, 0, 0].pack("L<Q<Q<")}")
+    system bin/"ace-quantize", "empty.gguf", "out.gguf", "Q8_0"
+    assert_path_exists testpath/"out.gguf"
   end
 end

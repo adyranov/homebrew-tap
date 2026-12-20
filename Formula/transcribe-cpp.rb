@@ -21,7 +21,7 @@ class TranscribeCpp < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :tahoe
 
   def caveats
     <<~EOS
