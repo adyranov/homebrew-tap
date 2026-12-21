@@ -4,7 +4,7 @@ PYTHONUSERBASE = "{{ env.HOME }}/.local"
 
 [tools]
 ruby = "4.0.10"
-python = "3.15.2"
+python = "3.15.3"
 prek = "latest"
 
 [tasks]
