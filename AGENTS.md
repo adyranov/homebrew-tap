@@ -84,10 +84,11 @@ mise run lint          # Ruby syntax, YAML loading, conflict markers, brew style
 mise run test-offline  # bump-script tests
 ```
 
-Run repository hooks when relevant; some hooks may rewrite files, so inspect
-the diff afterward:
+Run repository hooks (prek) when relevant; some hooks may rewrite files, so
+inspect the diff afterward. `mise run setup` installs the Git hooks once:
 
 ```sh
+mise run setup
 mise run pre-commit
 ```
 

@@ -5,6 +5,7 @@ PYTHONUSERBASE = "{{ env.HOME }}/.local"
 [tools]
 ruby = "4.0.10"
 python = "3.15.2"
+prek = "latest"
 
 [tasks]
 syntax = """
@@ -28,7 +29,9 @@ style = "brew style Formula/*.rb lib/*.rb"
 
 audit = "scripts/ci_formulae.sh audit"
 
-pre-commit = "pre-commit run --all-files --show-diff-on-failure"
+setup = "mise install && prek install --prepare-hooks"
+
+pre-commit = "prek run --all-files --show-diff-on-failure"
 
 lint = "mise run syntax && mise run yaml && mise run conflict-markers && mise run style"
 
