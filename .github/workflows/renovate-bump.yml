@@ -1,7 +1,9 @@
 name: Renovate Bump
 
+# pull_request, not pull_request_target (restricted by default on public repos): Renovate's
+# branches live in this repository, so the run still receives the secrets below.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - "Formula/**"
@@ -31,12 +33,13 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.base.ref == 'main'
     steps:
-      # The default pull_request_target checkout obtains the base (trusted)
-      # revision.  We use this to extract the driver scripts, NOT the PR's copy.
+      # Check out the base (trusted) revision.  We use this to extract the
+      # driver scripts, NOT the PR's copy.
       - name: Checkout base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
 
       - name: Extract trusted scripts from base
         env:
@@ -73,10 +76,11 @@ jobs:
       - name: Apply bump with trusted script
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.validate-pr.outputs.version }}
         run: |
           python3 -I "$RUNNER_TEMP/renovate_bump.py" apply-bump \
             --base-sha "${{ github.event.pull_request.base.sha }}" \
-            --version "${{ steps.validate-pr.outputs.version }}" \
+            --version "$VERSION" \
             --bump-script "$RUNNER_TEMP/bump.rb" \
             --formula-dir "${{ github.workspace }}/Formula"
 
@@ -104,10 +108,12 @@ jobs:
         if: steps.stage.outputs.has_changes == 'true'
         env:
           TOKEN: ${{ steps.app-token.outputs.token }}
+          VERSION: ${{ steps.validate-pr.outputs.version }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           python3 -I "$RUNNER_TEMP/renovate_bump.py" commit-push \
-            --version "${{ steps.validate-pr.outputs.version }}" \
-            --head-ref "${{ github.event.pull_request.head.ref }}" \
+            --version "$VERSION" \
+            --head-ref "$HEAD_REF" \
             --expected-sha "${{ github.event.pull_request.head.sha }}" \
             --repository "${{ github.repository }}" \
             --bump-script "$RUNNER_TEMP/bump.rb"
