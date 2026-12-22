@@ -39,12 +39,6 @@ class TestCiFormulae < Minitest::Test
             echo "llama-cpp"
             exit 1
             ;;
-          *" whisper.cpp "*)
-            echo "Error: whisper.cpp was installed from the adyranov/tap tap"
-            echo "but you are trying to install it from the homebrew/core tap."
-            echo "Formulae with the same name from different taps cannot be installed at the same time."
-            exit 1
-            ;;
           *)
             if [ -n "${MOCK_BREW_FAIL_INSTALL:-}" ]; then
               echo "mock brew install failed" >&2
@@ -188,7 +182,7 @@ class TestCiFormulae < Minitest::Test
 
   def test_audit_invocation
     write_formula("llama-cpp")
-    write_formula("whisper-cpp")
+    write_formula("crispasr")
     write_mock_brew
     write_mock_file
     status, _stdout, stderr = run_script("audit")
@@ -375,8 +369,7 @@ class TestCiFormulae < Minitest::Test
 
   def test_renames_all_present
     # Create all expected renamed binaries in the mock prefix
-    %w[ace-quantize ace-mp3-codec ace-neural-codec
-       omnivoice-quantize omnivoice-tts-server parakeet-cli].each do |bin|
+    %w[ace-quantize ace-mp3-codec ace-neural-codec].each do |bin|
       path = File.join(@prefix_dir, "bin", bin)
       File.write(path, "#!/bin/bash\necho mock\n")
       FileUtils.chmod(0o755, path)
@@ -401,8 +394,7 @@ class TestCiFormulae < Minitest::Test
   end
 
   def test_renames_fails_if_bare_quantize_exists
-    %w[ace-quantize ace-mp3-codec ace-neural-codec
-       omnivoice-quantize omnivoice-tts-server parakeet-cli].each do |bin|
+    %w[ace-quantize ace-mp3-codec ace-neural-codec].each do |bin|
       path = File.join(@prefix_dir, "bin", bin)
       File.write(path, "#!/bin/bash\necho mock\n")
       FileUtils.chmod(0o755, path)
@@ -445,7 +437,7 @@ class TestCiFormulae < Minitest::Test
   def test_unrelated_formula_included
     # The script discovers ALL *.rb in FORMULA_DIR
     write_formula("llama-cpp")
-    write_formula("whisper-cpp")
+    write_formula("crispasr")
     write_formula("some-new-thing")
     write_mock_brew
     write_mock_file

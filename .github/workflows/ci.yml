@@ -97,7 +97,7 @@ jobs:
 
       # conflicts come from formula metadata, so one arch covers them; on Intel, core has no bottles and
       # brew starts a source build of the dependencies instead of failing fast
-      - name: Assert core conflicts (llama.cpp, whisper.cpp)
+      - name: Assert core conflicts (llama.cpp)
         if: matrix.arch == 'arm64'
         timeout-minutes: 10
         env:

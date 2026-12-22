@@ -2,8 +2,7 @@
 # frozen_string_literal: true
 
 # Shared install logic for the prebuilt, Metal-accelerated binary formulae in
-# this tap (llama-cpp, whisper-cpp, stable-diffusion-cpp, acestep-cpp,
-# crispasr, omnivoice-cpp, transcribe-cpp).
+# this tap (llama-cpp, stable-diffusion-cpp, acestep-cpp, crispasr).
 # Artifacts may omit lib/ or include/, so install only the layout present.
 # Where this tap is installed, brew style has already loaded its copy of this file, so every definition reads
 # as a duplicate; where it is not, these disables are redundant.

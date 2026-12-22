@@ -17,12 +17,9 @@ _BUMP_SCRIPT = os.path.join(_HERE, "..", "scripts", "bump_ggml_metal_dist_formul
 
 _MANIFEST = [
     "llama-cpp",
-    "whisper-cpp",
     "stable-diffusion-cpp",
     "acestep-cpp",
     "crispasr",
-    "omnivoice-cpp",
-    "transcribe-cpp",
 ]
 
 _VERSION_RE = re.compile(r"^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$")
@@ -72,7 +69,7 @@ def _commit_everything(path, msg):
 
 
 class RenovateBumpTestBase(unittest.TestCase):
-    """Set up a temp directory with a git repo containing 7 formula files.
+    """Set up a temp directory with a git repo containing the manifest formula files.
 
     Uses a minimal fake bump.rb script (not the real one) to avoid Ruby
     dependency for the core Python test suite.  A single real-Ruby test
@@ -177,8 +174,8 @@ class RenovateBumpTestBase(unittest.TestCase):
         with open(self._gh_out, "w"):
             pass
 
-    def _modify_exactly_seven(self, version="v26.8.0"):
-        """Modify all seven formula files in the working tree (not staged)."""
+    def _modify_all_formulae(self, version="v26.8.0"):
+        """Modify every manifest formula file in the working tree (not staged)."""
         for name in _MANIFEST:
             p = os.path.join(self._formula_dir, f"{name}.rb")
             with open(p, "w") as f:
@@ -192,7 +189,7 @@ class RenovateBumpTestBase(unittest.TestCase):
 
 class TestValidatePr(RenovateBumpTestBase):
     def test_allowed_modification(self):
-        """Seven formula files modified → pass."""
+        """All formula files modified → pass."""
         r = self._run_script(
             "validate-pr",
             base_sha=self._base_sha,
@@ -273,8 +270,8 @@ class TestValidatePr(RenovateBumpTestBase):
     def test_missing_manifest_from_head(self):
         """Manifest file absent from HEAD tree → reject."""
         # Remove a manifest file from head
-        os.unlink(os.path.join(self._formula_dir, "omnivoice-cpp.rb"))
-        _commit_everything(self._repo, "remove omnivoice")
+        os.unlink(os.path.join(self._formula_dir, "crispasr.rb"))
+        _commit_everything(self._repo, "remove crispasr")
         new_head = _rev(self._repo, "HEAD")
         r = self._run_script(
             "validate-pr",
@@ -359,7 +356,7 @@ class TestValidatePr(RenovateBumpTestBase):
         self.assertEqual(outputs.get("validation_result"), "pass")
 
     def test_partial_subset_modified(self):
-        """Three of seven manifest files modified → pass."""
+        """Three manifest files modified → pass."""
         for name in _MANIFEST[:3]:
             p = os.path.join(self._formula_dir, f"{name}.rb")
             with open(p, "w") as f:
@@ -491,8 +488,8 @@ class TestApplyBump(RenovateBumpTestBase):
 
 class TestStage(RenovateBumpTestBase):
     def test_exact_staging(self):
-        """Seven files modified → staged and has_changes=true."""
-        self._modify_exactly_seven()
+        """All files modified → staged and has_changes=true."""
+        self._modify_all_formulae()
         r = self._run_script(
             "stage",
             bump_script=self._bump_script,
@@ -526,7 +523,7 @@ class TestStage(RenovateBumpTestBase):
 
     def test_extra_change_rejected(self):
         """Extra file modified → reject."""
-        self._modify_exactly_seven()
+        self._modify_all_formulae()
         p = os.path.join(self._repo, "unexpected.txt")
         with open(p, "w") as f:
             f.write("extra")
@@ -538,7 +535,7 @@ class TestStage(RenovateBumpTestBase):
 
     def test_untracked_file_rejected(self):
         """Untracked file present → reject."""
-        self._modify_exactly_seven()
+        self._modify_all_formulae()
         p = os.path.join(self._repo, "unknown.txt")
         with open(p, "w") as f:
             f.write("unknown")
@@ -563,7 +560,7 @@ class TestStage(RenovateBumpTestBase):
 
     def test_staged_changes_rejected_2(self):
         """Pre-existing staged changes → reject."""
-        self._modify_exactly_seven()
+        self._modify_all_formulae()
         # Stage one file manually
         subprocess.run(
             ["git", "-C", self._repo, "add", "Formula/llama-cpp.rb"], check=True
@@ -575,8 +572,8 @@ class TestStage(RenovateBumpTestBase):
         self._assert_fail(r, "staged")
 
     def test_partial_change_rejected(self):
-        """Only 6 of 7 files modified → reject."""
-        for name in _MANIFEST[:5]:
+        """All but one file modified → reject."""
+        for name in _MANIFEST[:-1]:
             p = os.path.join(self._formula_dir, f"{name}.rb")
             with open(p, "w") as f:
                 f.write(_valid_formula(name, "v26.8.0"))
@@ -634,7 +631,7 @@ class TestCommitPush(RenovateBumpTestBase):
         )
 
         # Stage changes (as if stage step succeeded)
-        self._modify_exactly_seven("v26.8.0")
+        self._modify_all_formulae("v26.8.0")
         for name in _MANIFEST:
             subprocess.run(
                 ["git", "-C", self._repo, "add", f"Formula/{name}.rb"], check=True
@@ -738,7 +735,7 @@ class TestCommitPush(RenovateBumpTestBase):
 
     def test_unstaged_modification_after_stage(self):
         """Stage a formula then modify it again (MM state) → reject."""
-        # setUp already staged all 7 formulae at v26.8.0.  Modify one in
+        # setUp already staged all formulae at v26.8.0.  Modify one in
         # the working tree to create an unstaged change on top.
         p = os.path.join(self._formula_dir, "llama-cpp.rb")
         with open(p, "w") as f:
@@ -806,7 +803,7 @@ class TestRealRubyContracts(RenovateBumpTestBase):
         super().setUp()
         self._bump_script = _BUMP_SCRIPT
 
-    def test_list_formulae_returns_seven_names(self):
+    def test_list_formulae_returns_manifest_names(self):
         """Real --list-formulae returns unique safe names matching manifest."""
         r = subprocess.run(
             ["ruby", _BUMP_SCRIPT, "--list-formulae"],

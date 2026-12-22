@@ -22,7 +22,7 @@ require "ripper"
 require "uri"
 
 REPO = "adyranov/ggml-metal-dist"
-MANIFEST = %w[llama-cpp whisper-cpp stable-diffusion-cpp acestep-cpp crispasr omnivoice-cpp transcribe-cpp].freeze
+MANIFEST = %w[llama-cpp stable-diffusion-cpp acestep-cpp crispasr].freeze
 ARCHES = %w[arm64 x86_64].freeze
 VERSION_RE = /\Av(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\z/
 
@@ -129,7 +129,7 @@ module BumpUtils
     MANIFEST.to_h { |name| [name, File.read(File.join(dir, "#{name}.rb"))] }
   end
 
-  # Validate all 7 base formulae share the same version.
+  # Validate all base formulae share the same version.
   def self.base_version(formulae)
     vers = formulae.map { |n, c| parse_formula(c, n)["arm64"][:version] }.uniq
     raise ValidationError, "Inconsistent base versions: #{vers.join(', ')}" unless vers.size == 1
