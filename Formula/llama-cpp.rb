@@ -9,10 +9,10 @@ class LlamaCpp < Formula
 
   if Hardware::CPU.arm?
     url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/llama-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
-    sha256 "1229e7346354ccc46204fbec3175d81d62d7d4daf26a89fe2aeadc80e8b2ae8b"
+    sha256 "c8b3f30b0e782d7260a48b119cf6175853116df681723ae8e04ea583a90b58ee"
   else
     url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/llama-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
-    sha256 "7a67ca9a446a3122b70a755dd5d7dc7c74992c8eba5cd64ee630d5ba10e94cb1"
+    sha256 "505deb28be052cc47ef39de96e79ff6cab0866bef425d0f41fa980a11d0cc9e3"
   end
 
   livecheck do
