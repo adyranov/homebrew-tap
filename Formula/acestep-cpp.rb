@@ -8,11 +8,11 @@ class AcestepCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/acestep-cpp-v26.8.2-arm64-apple-darwin.tar.gz"
-    sha256 "9a802182e7d0a43f8747f9dcf5ea01054a3e24c266cbb8c15eeca46564fc518c"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/acestep-cpp-v26.12.0-arm64-apple-darwin.tar.gz"
+    sha256 "85772b66396b9e15e398e4b8aa1a8fb313a7efb11b3cbd4935ffaa562d6b334f"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.8.2/acestep-cpp-v26.8.2-x86_64-apple-darwin.tar.gz"
-    sha256 "f40fba2a919704e85fc89c26adf4f64beb858e9561f965f33bdc10984d266aa0"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/acestep-cpp-v26.12.0-x86_64-apple-darwin.tar.gz"
+    sha256 "de510d6b9c638714755d1d3fd7f434e4d532c43d629c011e8d356048991c1dfe"
   end
 
   livecheck do
