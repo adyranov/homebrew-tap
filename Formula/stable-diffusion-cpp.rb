@@ -8,11 +8,11 @@ class StableDiffusionCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/stable-diffusion-cpp-v26.12.0-arm64-apple-darwin.tar.gz"
-    sha256 "dc8103377925754f77c43ab09ee288fd0d0004842a9acd681105f10f30a37879"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/stable-diffusion-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
+    sha256 "df828d3da4bf46073460d8a2cd5fe7ecce98879c808362b05e79866ab714600e"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/stable-diffusion-cpp-v26.12.0-x86_64-apple-darwin.tar.gz"
-    sha256 "c8b423dea40b5209b24c34d6f2597440cde67a1c3bf597d8dd59c725523d2c3e"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/stable-diffusion-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
+    sha256 "ed80ef6cdad56bafd3849fe02a08a94572ee095f8294a7b4bcde3d85af3f277c"
   end
 
   livecheck do
