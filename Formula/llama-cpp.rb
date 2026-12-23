@@ -8,10 +8,10 @@ class LlamaCpp < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/llama-cpp-v26.12.0-arm64-apple-darwin.tar.gz"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/llama-cpp-v26.12.1-arm64-apple-darwin.tar.gz"
     sha256 "1229e7346354ccc46204fbec3175d81d62d7d4daf26a89fe2aeadc80e8b2ae8b"
   else
-    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.0/llama-cpp-v26.12.0-x86_64-apple-darwin.tar.gz"
+    url "https://github.com/adyranov/ggml-metal-dist/releases/download/v26.12.1/llama-cpp-v26.12.1-x86_64-apple-darwin.tar.gz"
     sha256 "7a67ca9a446a3122b70a755dd5d7dc7c74992c8eba5cd64ee630d5ba10e94cb1"
   end
 
