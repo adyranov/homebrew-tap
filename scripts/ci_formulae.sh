@@ -152,19 +152,6 @@ conflicts() {
   trap - EXIT
 }
 
-renames() {
-  local prefix
-  prefix="$(brew --prefix)"
-
-  test -x "$prefix/bin/ace-quantize"
-  test -x "$prefix/bin/ace-mp3-codec"
-  test -x "$prefix/bin/ace-neural-codec"
-  if test -e "$prefix/bin/quantize"; then
-    echo "ERROR: bare quantize binary should not exist after rename" >&2
-    exit 1
-  fi
-}
-
 # ---- Dispatch ----
 
 case "${1:-}" in
@@ -176,7 +163,6 @@ case "${1:-}" in
   linkage) linkage ;;
   verify-arch) verify_arch "${2:-}" ;;
   conflicts) conflicts ;;
-  renames) renames ;;
   *)
     echo "ERROR: unknown ci_formulae command: ${1:-}" >&2
     echo "Usage: $0 <command> [args]" >&2

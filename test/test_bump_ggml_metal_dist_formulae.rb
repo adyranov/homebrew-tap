@@ -299,7 +299,7 @@ class TestBumpUtils < Minitest::Test
 
       orig_rename = File.singleton_method(:rename)
       File.define_singleton_method(:rename) do |src, dst|
-        raise Errno::EACCES, "injected" if dst.to_s.end_with?("acestep-cpp.rb")
+        raise Errno::EACCES, "injected" if dst.to_s.end_with?("audio-cpp.rb")
         orig_rename.call(src, dst)
       end
 
@@ -329,7 +329,7 @@ class TestBumpUtils < Minitest::Test
       dir = File.join(repo, "Formula"); Dir.mkdir(dir)
       base = valid("llama-cpp")
       File.write(File.join(dir, "llama-cpp.rb"), base)
-      other_names = %w[stable-diffusion-cpp acestep-cpp crispasr]
+      other_names = %w[stable-diffusion-cpp audio-cpp]
       other_names.each { |n| File.write(File.join(dir, "#{n}.rb"), valid(n)) }
       system("git", "-C", repo, "add", "-A")
       system("git", "-C", repo, "commit", "-q", "-m", "base")
@@ -403,7 +403,7 @@ class TestBumpUtils < Minitest::Test
       orig_rename = File.singleton_method(:rename)
       orig_chmod   = File.singleton_method(:chmod)
       File.define_singleton_method(:rename) do |src, dst|
-        if dst.to_s.end_with?("acestep-cpp.rb")
+        if dst.to_s.end_with?("audio-cpp.rb")
           # Intercept chmod to fail on first file during rollback
           File.define_singleton_method(:chmod) do |mode, path|
             raise Errno::EACCES, "injected chmod failure" if path.to_s.end_with?("llama-cpp.rb")
