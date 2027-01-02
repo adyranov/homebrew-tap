@@ -103,6 +103,3 @@ jobs:
         env:
           HOMEBREW_NO_INSTALL_FROM_API: "1"
         run: scripts/ci_formulae.sh conflicts
-
-      - name: Assert binary renames
-        run: scripts/ci_formulae.sh renames

@@ -18,8 +18,7 @@ _BUMP_SCRIPT = os.path.join(_HERE, "..", "scripts", "bump_ggml_metal_dist_formul
 _MANIFEST = [
     "llama-cpp",
     "stable-diffusion-cpp",
-    "acestep-cpp",
-    "crispasr",
+    "audio-cpp",
 ]
 
 _VERSION_RE = re.compile(r"^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$")
@@ -222,8 +221,8 @@ class TestValidatePr(RenovateBumpTestBase):
 
     def test_delete_rejected(self):
         """Deleting a file → reject."""
-        os.unlink(os.path.join(self._formula_dir, "crispasr.rb"))
-        _commit_everything(self._repo, "delete crispasr.rb")
+        os.unlink(os.path.join(self._formula_dir, "audio-cpp.rb"))
+        _commit_everything(self._repo, "delete audio-cpp.rb")
         new_head = _rev(self._repo, "HEAD")
         r = self._run_script(
             "validate-pr",
@@ -270,8 +269,8 @@ class TestValidatePr(RenovateBumpTestBase):
     def test_missing_manifest_from_head(self):
         """Manifest file absent from HEAD tree → reject."""
         # Remove a manifest file from head
-        os.unlink(os.path.join(self._formula_dir, "crispasr.rb"))
-        _commit_everything(self._repo, "remove crispasr")
+        os.unlink(os.path.join(self._formula_dir, "audio-cpp.rb"))
+        _commit_everything(self._repo, "remove audio-cpp")
         new_head = _rev(self._repo, "HEAD")
         r = self._run_script(
             "validate-pr",

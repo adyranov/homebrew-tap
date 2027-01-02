@@ -28,10 +28,9 @@ architecture.
 | ------- | -------- | ----------- |
 | `llama-cpp` | [llama.cpp](https://github.com/ggml-org/llama.cpp) | LLM inference, Metal-accelerated. Conflicts with Homebrew core `llama.cpp` (both ship `llama-*` binaries with embedded Metal-patched ggml). |
 | `stable-diffusion-cpp` | [stable-diffusion.cpp](https://github.com/ggml-org/stable-diffusion.cpp) | Image generation, Metal-accelerated. |
-| `acestep-cpp` | [acestep.cpp](https://github.com/ServeurpersoCom/acestep.cpp) | ACE-Step 1.5 music generation, Metal-accelerated. Utility binaries installed with `ace-` prefixes (e.g. `ace-quantize`). |
-| `crispasr` | [CrispASR](https://github.com/CrispStrobe/CrispASR) | Speech-to-text (whisper, parakeet, cohere, Qwen3-ASR, …), diarization and TTS, Metal-accelerated. |
+| `audio-cpp` | [audio.cpp](https://github.com/0xShug0/audio.cpp) | Speech-to-text, diarization, TTS and voice cloning, music generation (ACE-Step) and other audio tasks, Metal-accelerated. Kokoro and other eSpeak-phonemized TTS models need `brew install espeak-ng`. |
 
-All four formulae share the `MetalDistInstall` module which patches eligible
+All formulae share the `MetalDistInstall` module which patches eligible
 Mach-O files (dylib-id normalisation, rpath pointing to the formula keg's
 `lib` directory, ad-hoc codesign) at install time. Non-Mach-O files and
 symlinks are left unchanged.
@@ -82,9 +81,9 @@ brew untap adyranov/tap   # optional — removes the tap entirely
 **`llama.cpp` conflict:** Homebrew core `llama.cpp` and `adyranov/tap/llama-cpp`
 both install `llama-*` binaries. Uninstall one before installing the other.
 
-The tap no longer ships `whisper-cpp`, `transcribe-cpp` or `omnivoice-cpp`; `crispasr`
-covers their models. Existing installs keep working but get no updates; remove them
-with `brew uninstall`.
+The tap no longer ships `whisper-cpp`, `transcribe-cpp`, `omnivoice-cpp`, `crispasr` or
+`acestep-cpp`; `audio-cpp` covers their models. Existing installs keep working but get
+no updates; remove them with `brew uninstall`.
 
 ### Linkage errors
 
@@ -165,14 +164,14 @@ mise run audit
 
 # Single formula (example)
 mise run install   # installs llama-cpp by default
-FORMULA=crispasr mise run test
+FORMULA=audio-cpp mise run test
 
 # Offline test for the bump script
 mise run test-offline
 ```
 
 These are local validation checks — CI additionally runs livecheck,
-install/test, linkage, architecture verification, conflict, and rename
+install/test, linkage, architecture verification, and conflict
 checks on both arm64 and x86_64 runners.
 
 ## Release automation
@@ -184,7 +183,7 @@ prebuilt artifacts published by
 Releases in `ggml-metal-dist` are picked up by Renovate configured with a
 custom regex manager (canary: `Formula/llama-cpp.rb`). When Renovate opens a
 PR bumping the canary formula, a dedicated workflow
-(`renovate-bump.yml`) runs a trusted bump script to update the remaining six
+(`renovate-bump.yml`) runs a trusted bump script to update the remaining
 formulae.
 
 To trigger a manual update:

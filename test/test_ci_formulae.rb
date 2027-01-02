@@ -182,7 +182,7 @@ class TestCiFormulae < Minitest::Test
 
   def test_audit_invocation
     write_formula("llama-cpp")
-    write_formula("crispasr")
+    write_formula("audio-cpp")
     write_mock_brew
     write_mock_file
     status, _stdout, stderr = run_script("audit")
@@ -365,52 +365,6 @@ class TestCiFormulae < Minitest::Test
     assert_match(/missing expected diagnostic/i, stderr)
   end
 
-  # -- renames --
-
-  def test_renames_all_present
-    # Create all expected renamed binaries in the mock prefix
-    %w[ace-quantize ace-mp3-codec ace-neural-codec].each do |bin|
-      path = File.join(@prefix_dir, "bin", bin)
-      File.write(path, "#!/bin/bash\necho mock\n")
-      FileUtils.chmod(0o755, path)
-    end
-    write_mock_brew
-    write_mock_file
-    status, _stdout, stderr = run_script("renames")
-    assert_predicate status, :success?, "renames failed: #{stderr}"
-  end
-
-  def test_renames_fails_on_missing_bin
-    # Create only some of the expected binaries
-    %w[ace-quantize ace-neural-codec].each do |bin|
-      path = File.join(@prefix_dir, "bin", bin)
-      File.write(path, "#!/bin/bash\necho mock\n")
-      FileUtils.chmod(0o755, path)
-    end
-    write_mock_brew
-    write_mock_file
-    status, _stdout, stderr = run_script("renames")
-    refute_predicate status, :success?
-  end
-
-  def test_renames_fails_if_bare_quantize_exists
-    %w[ace-quantize ace-mp3-codec ace-neural-codec].each do |bin|
-      path = File.join(@prefix_dir, "bin", bin)
-      File.write(path, "#!/bin/bash\necho mock\n")
-      FileUtils.chmod(0o755, path)
-    end
-    # Also create bare quantize (should NOT exist after renames)
-    path = File.join(@prefix_dir, "bin", "quantize")
-    File.write(path, "#!/bin/bash\necho mock\n")
-    FileUtils.chmod(0o755, path)
-
-    write_mock_brew
-    write_mock_file
-    status, _stdout, stderr = run_script("renames")
-    refute_predicate status, :success?
-    assert_match(/should not exist|quantize.*rename/i, stderr)
-  end
-
   # -- cleanup / nonzero propagation --
 
   def test_audit_failure_propagates
@@ -437,7 +391,7 @@ class TestCiFormulae < Minitest::Test
   def test_unrelated_formula_included
     # The script discovers ALL *.rb in FORMULA_DIR
     write_formula("llama-cpp")
-    write_formula("crispasr")
+    write_formula("audio-cpp")
     write_formula("some-new-thing")
     write_mock_brew
     write_mock_file

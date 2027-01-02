@@ -31,10 +31,9 @@ pipeline. Public contribution workflows are not a project goal.
 
 - `llama-cpp`
 - `stable-diffusion-cpp`
-- `acestep-cpp`
-- `crispasr`
+- `audio-cpp`
 
-For these four formulae, release assets use:
+For these formulae, release assets use:
 
 ```text
 https://github.com/adyranov/ggml-metal-dist/releases/download/<tag>/<formula>-<tag>-<arch>-apple-darwin.tar.gz
